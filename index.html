@@ -330,6 +330,10 @@ body.clean .noclean{display:none!important}
 /* journal */
 #journalP{width:min(96vw,1300px)}
 @media (min-width:900px){#journalP{width:86vw}}
+a.row{color:inherit;text-decoration:none}
+.ans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));column-gap:clamp(20px,4vw,60px);border-top:0}
+.ans .row{padding:clamp(6px,1.1vh,12px) 4px}
+.jr.ans .row h3{font-size:clamp(15px,2.3vh,22px);line-height:1.15;text-transform:none;font-family:inherit;font-weight:600}
 .jr .row h3{font-size:clamp(28px,min(3.8vw,6.2vh),60px)}
 .post{max-width:760px;margin:0 auto}
 .post h1{font-size:clamp(46px,8vw,120px)}
@@ -694,6 +698,8 @@ body.clean #insta{display:none!important}
 <section class="pn" id="faq" data-bg="#14110f" data-fg="#dcc9a4">
   <h2 class="sec-h disp" style="font-size:clamp(54px,min(8vw,13vh),130px)">Questions.</h2>
   <div class="fq" id="fq"></div>
+  <div class="mono" style="margin:clamp(14px,3vh,30px) 0 8px">Longer answers for founders</div>
+  <div class="rows jr ans" id="ansHome"></div>
 </section>
 
 <section class="pn" id="contact" data-bg="#ffd400" data-fg="#0e0e0c">
@@ -831,6 +837,9 @@ function drawCards(f){var list,end;if(f==='all'){list=HOME.slice(0,18).map(funct
 drawCards('all');
 $('#ph').innerHTML=PH.map(function(p){return '<div class="rv"><i></i><span class="mono">'+p[1]+'</span><h4>'+p[0]+'</h4><p>'+p[2]+'</p></div>'}).join('');
 $('#fq').innerHTML=FAQ.map(function(f){return '<div class="q"><button aria-expanded="false"><span>'+f[0]+'</span><i></i></button><div class="a"><div><p>'+f[1]+'</p></div></div></div>'}).join('');
+var ANS=[['designer-before-manufacturer','Do I need a designer before a manufacturer?'],['label-moq-first-launch','What are label MOQs and how do they affect a first launch?'],['first-time-d2c-packaging-decisions','Packaging for first-time D2C founders: what to decide before design starts'],['fssai-label-requirements-new-food-brand-india','FSSAI label requirements for a new food brand in India'],['food-brand-launch-cost-india','How to plan the cost of launching a food brand in India']];
+function ansRows(){return ANS.map(function(a){return '<a class="row" href="/answers/'+a[0]+'/"><h3>'+a[1]+'</h3><span class="mono">Read &rarr;</span></a>'}).join('')}
+$('#ansHome').innerHTML=ansRows();
 $('#jrows').innerHTML=POSTS.slice(0,3).map(function(p){return '<div class="row" data-post="'+p.s+'" data-cur="Read"><h3>'+p.t+'</h3><span class="mono">'+p.mins+' min read</span></div>'}).join('');
 $$('[data-ext]').forEach(function(a){a.href={li:LI,be:BEH,ig:IG}[a.dataset.ext];a.target='_blank';a.rel='noopener'});
 
@@ -991,7 +1000,7 @@ function caseOv(s){var b=BR.filter(function(x){return x.s===s})[0];if(!b)return;
  '<div class="gal">'+(b.vid&&!window.__IM?'<figure class="wide"><video src="assets/brands/'+b.s+'/film.mp4" poster="assets/brands/'+b.s+'/film.jpg" muted loop playsinline autoplay preload="metadata" aria-label="'+b.n+' packaging film"></video><figcaption class="mono">Packaging film</figcaption></figure>':'')+gal+'</div>';
  show($('#caseOv'),b.bg,b.fg)}
 function journalOv(){
- $('#journalIn').innerHTML='<div class="mono">Journal &middot; Heramb\'s notes</div><h1 class="disp">Thinking out loud.</h1><p class="lead">Brand stories, packaging lessons and honest opinions. Personal notes, not a company blog.</p><div class="jgrid">'+POSTS.map(function(p){return '<div class="row" data-post="'+p.s+'" data-cur="Read"><div><h3>'+p.t+'</h3><p style="margin:6px 0 0;max-width:60ch">'+p.ex+'</p></div><span class="mono">'+p.mins+' min read</span></div>'}).join('')+'</div>';
+ $('#journalIn').innerHTML='<div class="mono">Journal &middot; Heramb\'s notes</div><h1 class="disp">Thinking out loud.</h1><p class="lead">Brand stories, packaging lessons and honest opinions. Personal notes, not a company blog.</p><div class="jgrid">'+POSTS.map(function(p){return '<div class="row" data-post="'+p.s+'" data-cur="Read"><div><h3>'+p.t+'</h3><p style="margin:6px 0 0;max-width:60ch">'+p.ex+'</p></div><span class="mono">'+p.mins+' min read</span></div>'}).join('')+'</div><div class="mono" style="margin:28px 0 8px">Answers for founders</div><div class="rows jr">'+ansRows()+'</div>';
  show($('#journalOv'),'#e9e8e1','#0e0e0c')}
 function postOv(s){var p=POSTS.filter(function(x){return x.s===s})[0];if(!p)return;
  $('#postIn').innerHTML='<div class="post"><div class="byl mono"><span>By Heramb Arora</span><span>'+p.mins+' min read</span></div><h1 class="disp">'+p.t+'</h1>'+p.b.map(function(x){return '<p>'+x+'</p>'}).join('')+'<div class="sh" style="margin-top:34px"><button class="btn line" data-journal>&larr; All notes</button><button class="btn noclean" data-brief>Start a launch brief &rarr;</button></div></div>';
